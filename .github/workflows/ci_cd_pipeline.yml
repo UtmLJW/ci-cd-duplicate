@@ -1,0 +1,43 @@
+
+# with Annotation from Gemini AI; read with care
+# name of pipeline workflow displayed in GitHub Action
+name: CI/CD Pipeline
+
+# trigger event for the workflow
+on:
+  # any main branch push
+  push:
+    branches:
+      - main
+  # any main branch pull
+  pull_request:
+    branches:
+      - main
+
+# Automation steps
+jobs:
+  build:
+    # the VM on Github to run on
+    runs-on: ubuntu-latest
+
+    # sequence of tasks to execute in VM
+    steps:
+      # download repo code to runner for workflow access
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      # read requirement and install dependencies (required packages)
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # run test scripts in test folder; return assert result
+      - name: Run tests
+        run: pytest tests/ -v
